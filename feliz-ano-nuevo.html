@@ -1,0 +1,1287 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060f" />
+  <title>Feliz Año Nuevo 2027, Mimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f3d9a6;
+      --gold-soft: #f7e7c2;
+      --gold-deep: #d9b06a;
+      --ink: #05060f;
+      --glow: #a9c7ff;
+      --lilac: #d6c6ff;
+      --peach: #ffd9c2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 120%, #0a1024 0%, #05060f 45%, #02030a 100%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Capa de brillo ambiental */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(120, 90, 200, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 78% 25%, rgba(80, 140, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 80%, rgba(255, 190, 140, 0.06), transparent 70%);
+      mix-blend-mode: screen;
+    }
+
+    /* Pantalla inicial */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(100, 80, 180, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 30%, rgba(70, 130, 220, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, #0a1024 0%, #05060f 55%, #02030a 100%);
+      transition: opacity 1s ease, transform 1s ease, filter 1s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    #intro.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .intro-card {
+      width: min(460px, 94vw);
+      padding: 38px 30px 34px;
+      border-radius: 30px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16, 20, 40, 0.82), rgba(8, 10, 22, 0.88));
+      border: 1px solid rgba(243, 217, 166, 0.24);
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.75),
+        0 0 80px rgba(120, 140, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      margin: auto;
+    }
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(243, 217, 166, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .intro-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 22px;
+      border: 1px solid rgba(243, 217, 166, 0.08);
+      pointer-events: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(243, 217, 166, 0.08);
+      border: 1px solid rgba(243, 217, 166, 0.22);
+      color: #f6e8c8;
+      font-size: 0.66rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .pill .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #f3d9a6;
+      box-shadow: 0 0 10px #f3d9a6;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%,100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.6); opacity: 1; }
+    }
+    .intro-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8.5vw, 4.4rem);
+      color: #fbf0d8;
+      font-weight: 400;
+      line-height: 1.05;
+      text-shadow: 0 0 30px rgba(243, 217, 166, 0.28), 0 0 70px rgba(170, 200, 255, 0.12);
+      position: relative;
+    }
+    .intro-name {
+      display: block;
+      font-size: clamp(3.2rem, 10vw, 5rem);
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(243, 217, 166, 0.35);
+      margin-top: 2px;
+    }
+    .intro-year {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      letter-spacing: 12px;
+      color: #e9d6ad;
+      font-weight: 600;
+      padding-left: 12px;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto 18px;
+      width: 80%;
+      color: rgba(243, 217, 166, 0.55);
+      font-size: 0.7rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 217, 166, 0.45));
+    }
+    .divider::after {
+      background: linear-gradient(90deg, rgba(243, 217, 166, 0.45), transparent);
+    }
+    .clock-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 6px 0 18px;
+    }
+    .clock-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(243, 217, 166, 0.75);
+      position: relative;
+      box-shadow: 0 0 28px rgba(243, 217, 166, 0.18), inset 0 0 20px rgba(243, 217, 166, 0.05);
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.06), transparent 60%);
+    }
+    .clock-ring::before, .clock-ring::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: bottom center;
+      background: var(--gold-soft);
+      border-radius: 4px;
+    }
+    .clock-ring::before { width: 2px; height: 20px; transform: translateX(-50%) rotate(-10deg); }
+    .clock-ring::after  { width: 1.5px; height: 28px; transform: translateX(-50%) rotate(350deg); }
+    .clock-dot {
+      position: absolute;
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .clock-tick {
+      position: absolute;
+      width: 2px; height: 6px;
+      background: rgba(243,217,166,0.45);
+      left: 50%; top: 5px;
+      transform-origin: 50% 32px;
+      margin-left: -1px;
+    }
+    .clock-info { text-align: left; }
+    .time-label { letter-spacing: 3px; font-size: 1rem; color: #f8efd8; font-weight: 500; }
+    .sub-label {
+      margin-top: 6px;
+      font-size: 0.64rem;
+      letter-spacing: 1.8px;
+      line-height: 1.8;
+      color: #d7deef;
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+    .intro-note {
+      margin: 6px 0 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: #edf0f8;
+      opacity: 0.95;
+      font-weight: 400;
+      padding: 0 6px;
+    }
+    .intro-note em {
+      color: #f6e3b8;
+      font-style: italic;
+    }
+    .cta-btn {
+      margin-top: 26px;
+      width: 100%;
+      padding: 16px 22px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      font-size: 0.78rem;
+      color: #11162a;
+      cursor: pointer;
+      background: linear-gradient(100deg, #f8e7b8, #f0c98a, #dfc2ff, #f0c98a);
+      background-size: 220% 100%;
+      box-shadow: 0 10px 34px rgba(240, 201, 138, 0.28), 0 0 0 1px rgba(255,255,255,0.25) inset;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.6s ease;
+      position: relative;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(240, 201, 138, 0.36), 0 0 0 1px rgba(255,255,255,0.35) inset;
+      background-position: 100% 0;
+    }
+    .cta-btn:active { transform: scale(0.985); }
+    .intro-footer {
+      margin-top: 18px;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: #bfc9e2;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+
+    /* Escena */
+    canvas#scene { display: block; width: 100%; height: 100%; cursor: grab; position: fixed; inset: 0; z-index: 2; touch-action: none; }
+    canvas#scene:active { cursor: grabbing; }
+
+    .hud-title {
+      position: fixed;
+      top: max(5.5%, calc(env(safe-area-inset-top) + 10px));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      width: min(92%, 760px);
+      padding: 0 8px;
+      opacity: 0;
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+    .hud-title.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hud-top {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: #dbe4ff;
+      opacity: 0.75;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hud-title .script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 9vw, 5.6rem);
+      color: #fbf2dc;
+      text-shadow: 0 0 35px rgba(170, 200, 255, 0.35), 0 0 80px rgba(243, 217, 166, 0.22);
+      line-height: 1.05;
+      padding: 0 10px;
+    }
+    .hud-title .year {
+      margin-top: 6px;
+      font-size: clamp(1.9rem, 6.5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: 12px;
+      padding-left: 12px;
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(243, 217, 166, 0.4);
+    }
+    .hud-title .subtitle {
+      margin-top: 12px;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      color: #dbe4ff;
+      opacity: 0.82;
+      text-transform: uppercase;
+      min-height: 1.2em;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Tarjetas modales */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background: rgba(3, 5, 12, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(460px, 92vw);
+      padding: 34px 28px 28px;
+      border-radius: 28px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(20, 24, 46, 0.97), rgba(9, 12, 24, 0.97));
+      border: 1px solid rgba(243, 217, 166, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(120, 150, 255, 0.07), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: pop 0.4s cubic-bezier(.2,.8,.2,1);
+      position: relative;
+      overflow: visible;
+      margin: auto;
+    }
+    .modal-card::before {
+      content: "";
+      position: absolute;
+      top: -80px; left: 50%; transform: translateX(-50%);
+      width: 260px; height: 160px;
+      background: radial-gradient(ellipse at center, rgba(243, 217, 166, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes pop {
+      from { transform: translateY(18px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.58rem;
+      letter-spacing: 2.5px;
+      color: #d9caa8;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .modal-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 7vw, 2.9rem);
+      color: var(--gold-soft);
+      font-weight: 400;
+      margin-bottom: 14px;
+      line-height: 1.15;
+      text-shadow: 0 0 24px rgba(243, 217, 166, 0.15);
+    }
+    .modal-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: #f0f2f8;
+      font-weight: 400;
+    }
+    .modal-card p .name {
+      color: #f6e3b8;
+      font-weight: 600;
+    }
+    .wish-list {
+      list-style: none;
+      margin-top: 8px;
+      text-align: left;
+      display: inline-block;
+      width: 100%;
+      max-width: 360px;
+    }
+    .wish-list li {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #eef1f8;
+      padding: 9px 0 9px 2px;
+      font-weight: 300;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .wish-list li:last-child { border-bottom: none; }
+    .wish-list .star {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+      text-shadow: 0 0 10px rgba(243,217,166,0.4);
+    }
+    .modal-sign {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #d6ddef;
+      opacity: 0.9;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+    }
+    .modal-btn {
+      margin-top: 22px;
+      padding: 11px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 217, 166, 0.55);
+      background: rgba(243, 217, 166, 0.04);
+      color: var(--gold-soft);
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .modal-btn:hover { background: rgba(243, 217, 166, 0.1); transform: translateY(-1px); }
+
+    .controls {
+      position: fixed;
+      bottom: max(14px, calc(10px + env(safe-area-inset-bottom)));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: min(560px, 94vw);
+      padding: 0 6px;
+    }
+    .controls.show { display: flex; }
+    .chip {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 14, 30, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f3f5fb;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+      border-color: rgba(243, 217, 166, 0.35);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .chip:active { transform: scale(0.98); }
+    .chip.accent {
+      border-color: rgba(243, 217, 166, 0.35);
+      background: rgba(243, 217, 166, 0.08);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: calc(max(14px, calc(10px + env(safe-area-inset-bottom))) + 62px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      letter-spacing: 1.8px;
+      color: #dbe4ff;
+      opacity: 0;
+      z-index: 15;
+      transition: opacity 1s ease;
+      pointer-events: none;
+      text-align: center;
+      width: 90%;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+    .hint.show { opacity: 0.65; }
+
+    .dedication {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 10;
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      color: #dbe4ff;
+      opacity: 0;
+      text-transform: uppercase;
+      transition: opacity 1.5s ease;
+      pointer-events: none;
+      text-align: right;
+    }
+    .dedication.show { opacity: 0.55; }
+    .dedication span { color: #f3d9a6; }
+
+    @media (max-width: 480px) {
+      .intro-card { padding: 28px 18px 24px; border-radius: 26px; }
+      .intro-card h1 { font-size: clamp(2.4rem, 9.5vw, 3.4rem); }
+      .intro-name { font-size: clamp(2.9rem, 12vw, 4rem); }
+      .intro-year { letter-spacing: 9px; font-size: 0.95rem; }
+      .intro-note { font-size: 1rem; line-height: 1.7; padding: 0 2px; }
+      .time-label { font-size: 0.92rem; }
+      .sub-label { font-size: 0.6rem; letter-spacing: 1.4px; }
+      .cta-btn { padding: 14px 16px; font-size: 0.72rem; letter-spacing: 1.2px; }
+      .modal-card { padding: 28px 20px 24px; border-radius: 24px; }
+      .modal-card h2 { font-size: clamp(2rem, 8.5vw, 2.5rem); }
+      .modal-card p { font-size: 0.98rem; line-height: 1.75; }
+      .wish-list li { font-size: 0.82rem; padding: 8px 0; }
+      .chip { padding: 10px 14px; font-size: 0.68rem; }
+      .clock-wrap { gap: 12px; margin: 4px 0 14px; }
+      .clock-ring { width: 64px; height: 64px; }
+      .clock-tick { transform-origin: 50% 27px; }
+      .dedication { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); font-size: 0.52rem; }
+      .hud-title .script { font-size: clamp(2.4rem, 10vw, 4rem); }
+      .hud-title .year { font-size: clamp(1.6rem, 7vw, 2.6rem); letter-spacing: 8px; padding-left: 8px; }
+      .hud-title .subtitle { font-size: 0.6rem; letter-spacing: 2px; line-height: 1.6; }
+      .hud-top { font-size: 0.54rem; letter-spacing: 3px; }
+      .controls { gap: 8px; width: 96vw; }
+    }
+
+    @media (max-width: 380px) {
+      .intro-card { padding: 24px 16px 20px; }
+      .pill { font-size: 0.58rem; letter-spacing: 1.8px; padding: 7px 12px; }
+      .intro-note { font-size: 0.96rem; }
+      .clock-wrap { flex-direction: column; gap: 10px; }
+      .clock-info { text-align: center; }
+      .controls { width: 96vw; gap: 8px; }
+      .chip { padding: 10px 12px; font-size: 0.64rem; }
+      .modal-card { padding: 24px 16px 20px; }
+      .hint { font-size: 0.56rem; letter-spacing: 1.2px; width: 94%; }
+    }
+
+    @media (max-height: 740px) {
+      .intro-card { padding: 24px 20px 20px; }
+      .divider { margin: 14px auto 12px; }
+      .intro-note { font-size: 0.98rem; line-height: 1.6; margin-top: 4px; }
+      .cta-btn { margin-top: 18px; }
+      .intro-footer { margin-top: 12px; }
+      .hud-title { top: max(4%, calc(env(safe-area-inset-top) + 6px)); }
+      .hint { bottom: calc(max(10px, calc(8px + env(safe-area-inset-bottom))) + 54px); }
+    }
+
+    @media (max-height: 640px) {
+      .clock-ring { width: 58px; height: 58px; }
+      .clock-tick { transform-origin: 50% 24px; }
+      .intro-name { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+      .intro-card h1 { font-size: clamp(2.1rem, 8.5vw, 3rem); }
+      .hud-title .script { font-size: clamp(2.1rem, 9vw, 3.4rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <section id="intro">
+    <div class="intro-card">
+      <div class="pill"><span class="dot"></span>Un detalle para ti</div>
+      <h1>Feliz Año Nuevo<span class="intro-name">Mimi</span></h1>
+      <div class="intro-year">2027</div>
+
+      <div class="divider">✦</div>
+
+      <div class="clock-wrap">
+        <div class="clock-ring" aria-hidden="true">
+          <span class="clock-dot"></span>
+          <span class="clock-tick" style="transform: rotate(0deg)"></span>
+          <span class="clock-tick" style="transform: rotate(90deg)"></span>
+          <span class="clock-tick" style="transform: rotate(180deg)"></span>
+          <span class="clock-tick" style="transform: rotate(270deg)"></span>
+        </div>
+        <div class="clock-info">
+          <div class="time-label">11:59 p. m.</div>
+          <div class="sub-label">Un nuevo año comienza<br>y se vienen cosas buenas</div>
+        </div>
+      </div>
+
+      <p class="intro-note">
+        Después de tantos años, hay personas que uno sigue apreciando
+        aunque la vida nos lleve por caminos distintos.
+        <em>Mimi, este pequeño detalle es para desearte un 2027 bonito.</em>
+      </p>
+
+      <button class="cta-btn" id="enterBtn">VER TU CIELO DE AÑO NUEVO ✨</button>
+      <div class="intro-footer">Hecho con cariño</div>
+    </div>
+  </section>
+
+  <div class="dedication" id="dedication">Para <span>Mimi</span> · 2027</div>
+
+  <div class="hud-title" id="hudTitle">
+    <div class="hud-top">Un nuevo comienzo</div>
+    <div class="script" id="hudScript">Feliz Año Nuevo, Mimi</div>
+    <div class="year" id="hudYear">2027</div>
+    <div class="subtitle" id="hudSubtitle">Que este año te sorprenda bonito</div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <div class="hint" id="hint">Arrastra para explorar la galaxia · toca para una estrella fugaz</div>
+
+  <div class="controls" id="controls">
+    <button class="chip" data-modal="m1">💌 Un mensaje para Mimi</button>
+    <button class="chip" data-modal="m2">🌟 Deseos para tu 2027</button>
+    <button class="chip accent" id="burstBtn">🎆 Lanzar fuegos</button>
+  </div>
+
+  <div class="modal" id="m1">
+    <div class="modal-card">
+      <div class="modal-tag">Con aprecio</div>
+      <h2>Para ti, Mimi</h2>
+      <p>
+        Sé que con el tiempo nos hemos distanciado un poco, y está bien, así pasa a veces cuando la vida se mueve.
+        Pero después de tantos años de conocernos, me da gusto que hayas sido parte de mi historia.
+        <br><br>
+        <span class="name">Mimi</span>, ojalá este 2027 te reciba con calma, con cosas buenas y con muchos motivos para sonreír.
+        Te lo deseo de verdad, sin importar la distancia.
+      </p>
+      <div class="modal-sign">— Con cariño, por un buen año nuevo ✨</div>
+      <button class="modal-btn" data-close>VOLVER AL CIELO</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m2">
+    <div class="modal-card">
+      <div class="modal-tag">Para todo el año</div>
+      <h2>Que este 2027 te regale...</h2>
+      <ul class="wish-list">
+        <li><span class="star">✦</span><span>Salud, energía y días tranquilos para ti.</span></li>
+        <li><span class="star">✦</span><span>Calma en los momentos pesados y claridad cuando lo necesites.</span></li>
+        <li><span class="star">✦</span><span>Metas que te emocionen y la confianza para ir por ellas.</span></li>
+        <li><span class="star">✦</span><span>Trabajo o proyectos que te hagan sentir orgullosa.</span></li>
+        <li><span class="star">✦</span><span>Personas que sumen, te cuiden y te saquen sonrisas reales.</span></li>
+        <li><span class="star">✦</span><span>Tiempo para ti, para descansar y disfrutar lo simple.</span></li>
+        <li><span class="star">✦</span><span>Motivos bonitos para celebrar, incluso los pequeños.</span></li>
+      </ul>
+      <button class="modal-btn" data-close>VOLVER AL CIELO</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const intro = document.getElementById("intro");
+    const hudTitle = document.getElementById("hudTitle");
+    const hudScript = document.getElementById("hudScript");
+    const hudYear = document.getElementById("hudYear");
+    const hudSubtitle = document.getElementById("hudSubtitle");
+    const controls = document.getElementById("controls");
+    const hint = document.getElementById("hint");
+    const dedication = document.getElementById("dedication");
+
+    let w, h, dpr;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vw = (window.visualViewport && window.visualViewport.width) ? window.visualViewport.width : window.innerWidth;
+      const vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+      w = canvas.width = Math.floor(vw * dpr);
+      h = canvas.height = Math.floor(vh * dpr);
+    }
+    window.addEventListener("resize", resize);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", () => setTimeout(resize, 120));
+    resize();
+
+    // Frases orbitando: deseos para el año (amistad, sin romance)
+    const phrases = [
+      "UN AÑO DE PAZ",
+      "SALUD Y ENERGÍA",
+      "METAS QUE TE ILUSIONEN",
+      "RISAS DE VERDAD",
+      "BUENAS SORPRESAS",
+      "CALMA EN TU CAMINO",
+      "TIEMPO PARA TI",
+      "QUE TODO FLOREZCA",
+      "MOMENTOS BONITOS"
+    ];
+
+    // Estrellas de fondo (cielo lejano)
+    const bgStars = Array.from({ length: 700 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.7 + 0.15,
+      a: Math.random() * 0.55 + 0.2,
+      tw: Math.random() * Math.PI * 2,
+      twSpeed: 0.006 + Math.random() * 0.02,
+      tint: Math.random()
+    }));
+
+    // Nebulosa (blobs suaves)
+    const nebulaBlobs = [
+      { x: 0.28, y: 0.42, r: 280, color: "rgba(90, 60, 170, 0.11)" },
+      { x: 0.70, y: 0.36, r: 320, color: "rgba(40, 100, 190, 0.11)" },
+      { x: 0.52, y: 0.62, r: 360, color: "rgba(180, 100, 150, 0.07)" },
+      { x: 0.46, y: 0.46, r: 240, color: "rgba(120, 170, 255, 0.07)" },
+      { x: 0.18, y: 0.68, r: 220, color: "rgba(255, 180, 120, 0.05)" },
+      { x: 0.82, y: 0.70, r: 200, color: "rgba(140, 120, 255, 0.06)" }
+    ];
+
+    // Galaxia espiral más realista
+    const stars = Array.from({ length: 3000 }, (_, i) => {
+      const armCount = 2;
+      const arm = i % armCount;
+      const radiusNorm = Math.pow(Math.random(), 0.72);
+      const radius = 16 + radiusNorm * 480;
+      const spin = radius * 0.0125;
+      const armAngle = (arm * Math.PI * 2) / armCount;
+      const spread = (1 - radiusNorm) * 0.28 + 0.07;
+      const angle = armAngle + spin + (Math.random() - 0.5) * spread * 2.4;
+      const ySpread = (16 + (1 - radiusNorm) * 12) * (Math.random() - 0.5);
+      const size = (0.35 + Math.random() * 1.9) * (1 - radiusNorm * 0.35);
+
+      // Color realista: núcleo cálido, brazos azulados/lila
+      let color;
+      const tColor = radiusNorm;
+      const flick = Math.random();
+      if (tColor < 0.16) {
+        const l = 84 + Math.random() * 14;
+        color = `hsla(${38 + Math.random() * 18}, ${72 + Math.random() * 20}%, ${l}%, ${0.78 + Math.random() * 0.22})`;
+      } else if (tColor < 0.42) {
+        color = flick > 0.5
+          ? `hsla(${28 + Math.random() * 22}, ${65 + Math.random() * 20}%, ${74 + Math.random() * 12}%, ${0.62 + Math.random() * 0.28})`
+          : `hsla(${330 + Math.random() * 28}, ${45 + Math.random() * 25}%, ${78 + Math.random() * 10}%, ${0.55 + Math.random() * 0.28})`;
+      } else if (tColor < 0.72) {
+        color = flick > 0.45
+          ? `hsla(${218 + Math.random() * 38}, ${55 + Math.random() * 28}%, ${76 + Math.random() * 12}%, ${0.55 + Math.random() * 0.28})`
+          : `hsla(${262 + Math.random() * 32}, ${40 + Math.random() * 28}%, ${78 + Math.random() * 10}%, ${0.5 + Math.random() * 0.3})`;
+      } else {
+        color = `hsla(${210 + Math.random() * 40}, ${35 + Math.random() * 35}%, ${80 + Math.random() * 14}%, ${0.32 + Math.random() * 0.35})`;
+      }
+      return {
+        radius,
+        angle,
+        speed: (0.00032 + Math.random() * 0.00055) * (220 / Math.max(80, radius)),
+        y: ySpread,
+        size,
+        color
+      };
+    });
+
+    // Polvo/estrellas brillantes dispersas
+    const sparkles = Array.from({ length: 220 }, () => {
+      const r = 40 + Math.random() * 460;
+      const a = Math.random() * Math.PI * 2;
+      return {
+        radius: r,
+        angle: a,
+        speed: (0.00022 + Math.random() * 0.00038) * (220 / Math.max(80, r)),
+        y: (Math.random() - 0.5) * 34,
+        size: 1.1 + Math.random() * 2.4,
+        phase: Math.random() * Math.PI * 2
+      };
+    });
+
+    // Frases orbitando
+    const orbitLabels = phrases.map((text, idx) => ({
+      text,
+      angle: (idx / phrases.length) * Math.PI * 2,
+      radius: 185 + (idx % 3) * 68,
+      y: -18 + (idx % 2) * 36
+    }));
+
+    // Fuegos artificiales
+    const sparks = [];
+    function spawnFirework(cx, cy, big = false) {
+      const palette = ["#f6e3b0", "#ffd6a8", "#a9c7ff", "#d6c2ff", "#ffffff", "#ffcf9f", "#cfe2ff"];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const color2 = palette[Math.floor(Math.random() * palette.length)];
+      const count = big ? 80 : 58;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const spd = (1.2 + Math.random() * (big ? 5.2 : 4.2)) * dpr;
+        sparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          life: 1,
+          decay: 0.007 + Math.random() * 0.012,
+          color: i % 3 === 0 ? color2 : color,
+          size: (1.1 + Math.random() * 1.9) * dpr
+        });
+      }
+      // destello central
+      sparks.push({ x: cx, y: cy, vx: 0, vy: 0, life: 1, decay: 0.028, color: "#fff8e6", size: 4 * dpr, glow: true });
+    }
+
+    // Estrellas fugaces
+    const shootingStars = [];
+    function spawnShootingStar(fromX, fromY) {
+      const fromLeft = Math.random() > 0.45;
+      const startX = fromX != null ? fromX : (fromLeft ? -60 * dpr : w + 60 * dpr);
+      const startY = fromY != null ? fromY : (0.05 + Math.random() * 0.45) * h;
+      const speed = (5.5 + Math.random() * 4.5) * dpr;
+      const angle = fromX != null
+        ? (0.15 + Math.random() * 0.5)
+        : (fromLeft ? (0.12 + Math.random() * 0.38) : (Math.PI - 0.12 - Math.random() * 0.38));
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.0035 + Math.random() * 0.004,
+        len: (90 + Math.random() * 110) * dpr
+      });
+    }
+
+    // Polvillo mágico flotante (en primer plano)
+    const floatDust = Array.from({ length: 70 }, () => ({
+      x: Math.random() * (window.innerWidth || 360),
+      y: Math.random() * (window.innerHeight || 640),
+      r: Math.random() * 1.8 + 0.3,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -0.05 - Math.random() * 0.18,
+      a: Math.random() * 0.4 + 0.1,
+      tw: Math.random() * Math.PI * 2
+    }));
+
+    let yaw = 0.6;
+    let pitch = 0.52;
+    let dragging = false;
+    let pointerDown = false;
+    let downX = 0, downY = 0;
+    let lastX = 0, lastY = 0;
+    let started = false;
+    let t = 0;
+    let hudStep = 0;
+
+    canvas.addEventListener("pointerdown", e => {
+      dragging = false;
+      pointerDown = true;
+      downX = lastX = e.clientX;
+      downY = lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", e => {
+      if (pointerDown && !dragging && started) {
+        // toque/click sin arrastrar: estrella fugaz bonita
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * dpr;
+        const y = (e.clientY - rect.top) * dpr;
+        spawnShootingStar(x - 120 * dpr, y - 60 * dpr);
+      }
+      pointerDown = false;
+      dragging = false;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!pointerDown) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) dragging = true;
+      if (dragging) {
+        yaw += dx * 0.006;
+        pitch = Math.max(0.18, Math.min(1.05, pitch + dy * 0.004));
+      }
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    function project(x, y, z) {
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const rx = x * cosY - z * sinY;
+      const rz = x * sinY + z * cosY;
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      const ry = y * cosP - rz * sinP;
+      const rz2 = y * sinP + rz * cosP;
+      const depth = 760;
+      const fz = rz2 + depth;
+      const scale = 560 / Math.max(120, fz);
+      return { sx: w * 0.5 + rx * scale * dpr, sy: h * 0.56 + ry * scale * dpr, scale, z: rz2 };
+    }
+
+    function drawBackground() {
+      // fondo base
+      const g = ctx.createRadialGradient(w * 0.5, h * 0.55, 0, w * 0.5, h * 0.55, Math.max(w, h) * 0.72);
+      g.addColorStop(0, "#0a1126");
+      g.addColorStop(0.4, "#060916");
+      g.addColorStop(1, "#02030a");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // nebulosas suaves
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const n of nebulaBlobs) {
+        const gx = n.x * w;
+        const gy = n.y * h;
+        const gr = n.r * dpr;
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        grad.addColorStop(0, n.color);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      }
+      ctx.restore();
+
+      // estrellas lejanas con parpadeo
+      for (const s of bgStars) {
+        const twinkle = (Math.sin(t * s.twSpeed + s.tw) + 1) * 0.5;
+        const alpha = s.a * (0.55 + twinkle * 0.45);
+        const r = s.r * dpr * (0.85 + twinkle * 0.35);
+        ctx.globalAlpha = alpha;
+        if (s.tint > 0.93) ctx.fillStyle = "#ffdcb8";
+        else if (s.tint > 0.86) ctx.fillStyle = "#cfe0ff";
+        else if (s.tint > 0.82) ctx.fillStyle = "#f3e6ff";
+        else ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawCore() {
+      const core = project(0, 0, 0);
+
+      // halo exterior
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const halo = ctx.createRadialGradient(core.sx, core.sy, 0, core.sx, core.sy, 240 * core.scale * dpr);
+      halo.addColorStop(0, "rgba(255, 246, 225, 0.20)");
+      halo.addColorStop(0.25, "rgba(255, 210, 140, 0.13)");
+      halo.addColorStop(0.55, "rgba(130, 150, 255, 0.07)");
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(core.sx, core.sy, 240 * core.scale * dpr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // núcleo brillante
+      const glow = ctx.createRadialGradient(core.sx, core.sy, 0, core.sx, core.sy, 76 * core.scale * dpr);
+      glow.addColorStop(0, "rgba(255, 252, 245, 0.98)");
+      glow.addColorStop(0.18, "rgba(255, 236, 200, 0.9)");
+      glow.addColorStop(0.45, "rgba(255, 200, 140, 0.38)");
+      glow.addColorStop(0.75, "rgba(150, 140, 255, 0.10)");
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(core.sx, core.sy, 76 * core.scale * dpr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // centro
+      ctx.fillStyle = "rgba(255, 250, 240, 0.98)";
+      ctx.beginPath();
+      ctx.arc(core.sx, core.sy, 2.4 * core.scale * dpr, 0, Math.PI * 2);
+      ctx.fill();
+
+      return core;
+    }
+
+    function drawGalaxy() {
+      const projected = [];
+      for (const s of stars) {
+        s.angle += s.speed * (started ? 1 : 0.35);
+        const x = Math.cos(s.angle) * s.radius;
+        const z = Math.sin(s.angle) * s.radius;
+        const p = project(x, s.y, z);
+        projected.push({ p, s });
+      }
+      projected.sort((a, b) => a.p.z - b.p.z);
+
+      for (const item of projected) {
+        const { p, s } = item;
+        const alphaBoost = Math.min(1, Math.max(0.18, p.scale * 0.85));
+        ctx.globalAlpha = alphaBoost;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, s.size * p.scale * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // destellos brillantes
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const sp of sparkles) {
+        sp.angle += sp.speed * (started ? 1 : 0.35);
+        const x = Math.cos(sp.angle) * sp.radius;
+        const z = Math.sin(sp.angle) * sp.radius;
+        const p = project(x, sp.y, z);
+        const tw = (Math.sin(t * 0.03 + sp.phase) + 1) * 0.5;
+        const a = 0.12 + tw * 0.6;
+        const r = sp.size * p.scale * dpr * (0.55 + tw * 0.7);
+        ctx.globalAlpha = a;
+        ctx.fillStyle = "#fff8e8";
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+
+    function drawMimiName(core) {
+      // Nombre "Mimi" flotando sobre la galaxia con brillo suave
+      const bob = Math.sin(t * 0.012) * 6 * dpr;
+      const x = core.sx;
+      const y = core.sy - 120 * core.scale * dpr + bob;
+      const pulse = 0.75 + (Math.sin(t * 0.02) + 1) * 0.12;
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${Math.round(34 * core.scale * dpr)}px "Great Vibes", cursive`;
+      ctx.shadowColor = "rgba(243, 217, 166, 0.9)";
+      ctx.shadowBlur = 28 * dpr * pulse;
+      ctx.fillStyle = `rgba(251, 242, 220, ${0.92})`;
+      ctx.fillText("Mimi", x, y);
+
+      // línea decorativa pequeña
+      ctx.shadowBlur = 0;
+      const lw = 70 * core.scale * dpr;
+      const ly = y + 18 * core.scale * dpr;
+      const grad = ctx.createLinearGradient(x - lw, ly, x + lw, ly);
+      grad.addColorStop(0, "rgba(243,217,166,0)");
+      grad.addColorStop(0.5, `rgba(243,217,166,${0.55 * pulse})`);
+      grad.addColorStop(1, "rgba(243,217,166,0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(x - lw, ly);
+      ctx.lineTo(x + lw, ly);
+      ctx.stroke();
+
+      // estrellitas alrededor del nombre
+      const sparkPositions = [
+        { ox: -78, oy: -6, s: 1.8, ph: 0 },
+        { ox: 82, oy: -2, s: 1.6, ph: 1.2 },
+        { ox: -10, oy: -28, s: 1.3, ph: 2.1 },
+        { ox: 52, oy: -24, s: 1.1, ph: 0.7 }
+      ];
+      for (const sp of sparkPositions) {
+        const tw = (Math.sin(t * 0.05 + sp.ph) + 1) * 0.5;
+        const sx = x + sp.ox * core.scale * dpr;
+        const sy = y + sp.oy * core.scale * dpr;
+        ctx.globalAlpha = 0.35 + tw * 0.65;
+        ctx.fillStyle = "#fff6d8";
+        drawMiniStar(sx, sy, sp.s * core.scale * dpr * (0.7 + tw * 0.5));
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    function drawMiniStar(x, y, r) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = (Math.PI / 2) * i;
+        const ox = Math.cos(a) * r;
+        const oy = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x + ox, y + oy);
+        else ctx.lineTo(x + ox, y + oy);
+        const a2 = a + Math.PI / 4;
+        ctx.lineTo(x + Math.cos(a2) * r * 0.35, y + Math.sin(a2) * r * 0.35);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawOrbitLabels() {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const lbl of orbitLabels) {
+        lbl.angle += 0.0017 * (started ? 1 : 0.4);
+        const x = Math.cos(lbl.angle) * lbl.radius;
+        const z = Math.sin(lbl.angle) * lbl.radius;
+        const p = project(x, lbl.y, z);
+        if (p.scale > 0.35) {
+          const alpha = Math.min(0.88, Math.max(0, (p.scale - 0.35) * 1.1));
+          ctx.font = `500 ${Math.round(11 * p.scale * dpr)}px Montserrat`;
+          ctx.fillStyle = `rgba(232, 240, 255, ${alpha})`;
+          ctx.fillText(lbl.text, p.sx, p.sy);
+        }
+      }
+    }
+
+    function drawShootingStars() {
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= s.decay;
+        if (s.life <= 0 || s.x < -300 || s.x > w + 300 || s.y > h + 300) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const tailX = s.x - (s.vx / Math.hypot(s.vx, s.vy)) * s.len;
+        const tailY = s.y - (s.vy / Math.hypot(s.vx, s.vy)) * s.len;
+        const grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255,255,255,${0.95 * s.life})`);
+        grad.addColorStop(0.3, `rgba(210,225,255,${0.45 * s.life})`);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8 * dpr;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // cabeza brillante
+        ctx.fillStyle = `rgba(255,255,255,${0.9 * s.life})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.6 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawFireworks() {
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.024 * dpr;
+        sp.vx *= 0.985;
+        sp.vy *= 0.985;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, sp.life);
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * (0.55 + sp.life * 0.55), 0, Math.PI * 2);
+        ctx.fill();
+
+        // pequeño glow para el destello central
+        if (sp.glow && sp.life > 0.3) {
+          ctx.globalAlpha = sp.life * 0.25;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawFloatDust() {
+      const vw = w / dpr;
+      const vh = h / dpr;
+      for (const p of floatDust) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.tw += 0.01;
+        if (p.y < -10) { p.y = vh + 10; p.x = Math.random() * vw; }
+        if (p.x < -10) p.x = vw + 10;
+        if (p.x > vw + 10) p.x = -10;
+        const tw = (Math.sin(p.tw) + 1) * 0.5;
+        ctx.globalAlpha = p.a * (0.4 + tw * 0.6) * (started ? 1 : 0.4);
+        ctx.fillStyle = "#f7e7c2";
+        ctx.beginPath();
+        ctx.arc(p.x * dpr, p.y * dpr, p.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop() {
+      t++;
+
+      // limpiar con velo suave
+      ctx.fillStyle = "rgba(2, 3, 10, 0.25)";
+      ctx.fillRect(0, 0, w, h);
+      drawBackground();
+
+      if (started) {
+        if (!dragging) yaw += 0.0015;
+        // fuegos automáticos suaves
+        if (t % 150 === 0) {
+          spawnFirework(w * (0.18 + Math.random() * 0.64), h * (0.14 + Math.random() * 0.28), Math.random() > 0.6);
+        }
+        // estrella fugaz ocasional
+        if (t % 240 === 0 && Math.random() > 0.2) {
+          spawnShootingStar();
+        }
+        // alternar mensaje del HUD
+        if (t % 420 === 0) {
+          hudStep = (hudStep + 1) % 4;
+          if (hudStep === 0) {
+            hudScript.textContent = "Feliz Año Nuevo, Mimi";
+            hudYear.textContent = "2027";
+            hudSubtitle.textContent = "Que este año te sorprenda bonito";
+          } else if (hudStep === 1) {
+            hudScript.textContent = "Que te vaya increíble";
+            hudYear.textContent = "2027";
+            hudSubtitle.textContent = "Salud, paz y buenos momentos";
+          } else if (hudStep === 2) {
+            hudScript.textContent = "Por lo que viene";
+            hudYear.textContent = "2027";
+            hudSubtitle.textContent = "Un nuevo capítulo, a tu ritmo";
+          } else {
+            hudScript.textContent = "Brilla, Mimi";
+            hudYear.textContent = "2027";
+            hudSubtitle.textContent = "Te mereces un año lleno de cosas buenas";
+          }
+        }
+      } else {
+        yaw += 0.0008;
+      }
+
+      const core = drawCore();
+      drawGalaxy();
+      drawOrbitLabels();
+      drawMimiName(core);
+      drawShootingStars();
+      drawFireworks();
+      drawFloatDust();
+
+      requestAnimationFrame(loop);
+    }
+
+    // Inicio
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      if (started) return;
+      started = true;
+      intro.classList.add("hidden");
+      hudTitle.classList.add("show");
+      controls.classList.add("show");
+      dedication.classList.add("show");
+      hint.classList.add("show");
+      setTimeout(() => hint.classList.remove("show"), 6000);
+
+      // celebración inicial
+      spawnFirework(w * 0.28, h * 0.24, true);
+      spawnFirework(w * 0.72, h * 0.22, true);
+      setTimeout(() => spawnFirework(w * 0.5, h * 0.18, true), 350);
+      setTimeout(() => spawnShootingStar(), 700);
+      setTimeout(() => spawnShootingStar(), 1400);
+    });
+
+    // Controles
+    document.getElementById("burstBtn").addEventListener("click", () => {
+      spawnFirework(w * (0.2 + Math.random() * 0.6), h * (0.16 + Math.random() * 0.28), Math.random() > 0.45);
+      if (Math.random() > 0.45) spawnShootingStar();
+    });
+
+    document.querySelectorAll("[data-modal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.modal);
+        if (el) el.classList.add("open");
+      });
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => btn.closest(".modal").classList.remove("open"));
+    });
+    document.querySelectorAll(".modal").forEach(modal => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+
+    // Primer render
+    loop();
+  </script>
+</body>
+</html>
